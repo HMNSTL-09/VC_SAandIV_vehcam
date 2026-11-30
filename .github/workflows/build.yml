@@ -1,4 +1,4 @@
-name: Build VCWallLight
+name: Build VCIVCam
 
 on:
   push:
@@ -18,11 +18,6 @@ jobs:
           ndk-version: r26d
           add-to-path: false
 
-      - name: Download stb_image.h (PNG/JPEG decoder)
-        run: |
-          curl -fsSL --retry 3 -o stb_image.h https://raw.githubusercontent.com/nothings/stb/master/stb_image.h
-          test -s stb_image.h
-
       - name: Build (armeabi-v7a)
         run: |
           "${{ steps.ndk.outputs.ndk-path }}/ndk-build" -j2 \
@@ -34,15 +29,11 @@ jobs:
 
       - name: Package
         run: |
-          mkdir -p package/mods package/wallshad
-          cp libs/armeabi-v7a/libVCWallLight.so package/mods/
+          mkdir -p package/mods
           cp libs/armeabi-v7a/libVCIVCam.so package/mods/
-          if [ -f wallshad/coronaheadlightline.png ]; then cp wallshad/coronaheadlightline.png package/wallshad/; fi
-          if [ -f coronaheadlightline.png ]; then cp coronaheadlightline.png package/wallshad/; fi
-          if [ -f README.md ]; then cp README.md package/; fi
 
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
-          name: VCWallLight
+          name: VCIVCam
           path: package
